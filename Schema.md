@@ -1,4 +1,4 @@
-
+Note: depends on the LTICourse model in [django-app-lti](https://github.com/Harvard-ATG/django-app-lti/blob/master/django_app_lti/models.py)
 ```
 Table: isite_images
 - id
