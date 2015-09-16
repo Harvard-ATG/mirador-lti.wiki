@@ -7,8 +7,6 @@ This tool does two things:
 
 This tool **does not** provide a way for instructors to manage their images (i.e. upload, edit, copy/move/rename, etc). It is intended to fulfill a gap while we migrate from iSites to Canvas.
 
-See the sections below for a description of the tool components and processes.
-
 ## Tool Components
 
 The Mirador LTI tool is composed of two "apps":
