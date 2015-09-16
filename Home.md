@@ -2,7 +2,7 @@
 
 This tool does two things:
 
-1. Uses the [mirador](https://github.com/IIIF/mirador) image viewer to display collections of images provided by a IIIF-compliant image server.
+1. Uses the [mirador](https://github.com/IIIF/mirador) image viewer to display collections of images provided by a [IIIF-compliant image server](http://iiif.io/api/image/2.0/).
 2. Provides a way for instructors to export/import images from an iSites Slide Tool into this tool so that they can view them in Canvas.
 
 This tool **does not** provide a way for instructors to manage their images (i.e. upload, edit, copy/move/rename, etc). It is intended to fulfill a gap while we migrate from iSites to Canvas.
@@ -11,7 +11,7 @@ This tool **does not** provide a way for instructors to manage their images (i.e
 
 The Mirador LTI tool is composed of two "apps":
 
-1. **iiif**: this app is responsible for generating the IIIF-presentation data (manifests) in JSON format.
+1. **iiif**: this app is responsible for generating the [IIIF-presentation data](http://iiif.io/api/presentation/2.0/) (manifests) in JSON format.
 2. **mirador**: this app is responsible for displaying a page that contains the mirador image viewer.
 
 ### IIF app
