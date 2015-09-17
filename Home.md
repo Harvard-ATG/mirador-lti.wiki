@@ -4,6 +4,8 @@ This tool provides a way for instructors to take images from an iSites Slide Too
 
 This tool **does not** provide a way for instructors to manage their images (i.e. upload, edit, copy/move/rename, etc). It is intended to fulfill a gap while we migrate from iSites to Canvas.
 
+The documentation below is intended for developers so they can understand the architecture and components of the project.
+
 ## Architecture
 
 The four main parts of this project are:
