@@ -1,9 +1,6 @@
 ## Overview
 
-This tool does two things:
-
-1. Uses the [mirador](https://github.com/IIIF/mirador) image viewer to display collections of images provided by a [IIIF-compliant image server](http://iiif.io/api/image/2.0/). In our case, we are currently using the [loris](https://github.com/loris-imageserver/loris) IIIF image server.
-2. Provides a way for instructors to take images from an iSites Slide Tool and view them in their Canvas course.
+This tool provides a way for instructors to take images from an iSites Slide Tool and view them in their Canvas course. It uses the [mirador](https://github.com/IIIF/mirador) image viewer to display collections of images, which are available through a [IIIF-compliant image server](http://iiif.io/api/image/2.0/). We are currently using the [loris](https://github.com/loris-imageserver/loris) implementation of the IIIF image specification.
 
 This tool **does not** provide a way for instructors to manage their images (i.e. upload, edit, copy/move/rename, etc). It is intended to fulfill a gap while we migrate from iSites to Canvas.
 
