@@ -2,10 +2,35 @@
 
 This tool does two things:
 
-1. Uses the [mirador](https://github.com/IIIF/mirador) image viewer to display collections of images provided by a [IIIF-compliant image server](http://iiif.io/api/image/2.0/).
-2. Provides a way for instructors to export/import images from an iSites Slide Tool into this tool so that they can view them in Canvas.
+1. Uses the [mirador](https://github.com/IIIF/mirador) image viewer to display collections of images provided by a [IIIF-compliant image server](http://iiif.io/api/image/2.0/). In our case, we are currently using the [loris](https://github.com/loris-imageserver/loris) IIIF image server.
+2. Provides a way for instructors to take images from an iSites Slide Tool and view them in their Canvas course.
 
 This tool **does not** provide a way for instructors to manage their images (i.e. upload, edit, copy/move/rename, etc). It is intended to fulfill a gap while we migrate from iSites to Canvas.
+
+## Architecture
+
+The four main parts of this project are:
+
+1. Django Server (LTI launcher, mirador viewer, and metadata service)
+2. Postgres Database (metadata store)
+3. IIIF Image Server (image manipulation)
+4. AWS S3 Bucket (image store)
+
+Typical communication patterns are as follows:
+```
+Manual process to load metadata:
+Django  ---> AWS S3 Bucket
+
+LTI Launch:
+Browser ---> Django ---> Postgres
+Browser ---> IIIF Image Server ---> AWS S3 Bucket
+```
+
+The Django project contains the functionality for rendering the mirador image viewer and serving metadata in IIIF format. The postgres database is primarily used to store metadata as well as other data specific to the django applications. Note that the django applications themselves are discussed in more detail in the next section.
+
+The IIIF image server provides a standardized way to access and manipulate images (IIIF). This is required by the "mirador" image viewer, which provides panning and zooming functionality which takes advantage of the image server's capabilities.
+
+The AWS S3 service is where the original images are stored. Generally speaking, these are large, high-resolution images. The Django project only accesses S3 to discover what images are available and load metadata about those images. It does not link directly to the images themselves on S3. Instead, it links to images through the IIIF image server. The [loris](https://github.com/loris-imageserver/loris) image server is [configured](https://github.com/loris-imageserver/loris/blob/development/doc/resolver.md) to use the ```SimpleHTTPResolver``` which fetches and caches images stored on the S3 bucket.
 
 ## Project Apps
 
@@ -117,7 +142,7 @@ Let's say that an instructor has an iSite with images in one or more slide tools
 
 1. Request that TLT exports the slide tool(s). This data gets uploaded to a TLT S3 bucket.
 2. Run the CLI tool to load the isite image metadata into the database.
-3. Copy the images from the TLT S3 bucket to the IIIF image server.
+3. Copy the images from the TLT S3 bucket to the ATG S3 bucket.
 4. Run the CLI tool to assign the isite images to the desired Canvas course(s). Note: this is done at the resource_link level via the LTIResource.
 
 ### Django Management Commands
