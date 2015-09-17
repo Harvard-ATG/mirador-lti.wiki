@@ -28,7 +28,7 @@ Browser ---> IIIF Image Server ---> AWS S3 Bucket
 
 The Django project contains the functionality for rendering the mirador image viewer and serving metadata in IIIF format. The postgres database is primarily used to store metadata as well as other data specific to the django applications. Note that the django applications themselves are discussed in more detail in the next section.
 
-The IIIF image server provides a standardized way to access and manipulate images (IIIF). This is required by the "mirador" image viewer, which provides panning and zooming functionality which takes advantage of the image server's capabilities.
+The IIIF image server provides a standardized way to access and manipulate images (IIIF). This is required by the [mirador](https://github.com/IIIF/mirador) image viewer, which provides panning and zooming functionality which takes advantage of the image server's capabilities.
 
 The AWS S3 service is where the original images are stored. Generally speaking, these are large, high-resolution images. The Django project only accesses S3 to discover what images are available and load metadata about those images. It does not link directly to the images themselves on S3. Instead, it links to images through the IIIF image server. The [loris](https://github.com/loris-imageserver/loris) image server is [configured](https://github.com/loris-imageserver/loris/blob/development/doc/resolver.md) to use the ```SimpleHTTPResolver``` which fetches and caches images stored on the S3 bucket.
 
