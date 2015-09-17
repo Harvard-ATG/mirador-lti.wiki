@@ -32,7 +32,7 @@ The IIIF image server provides a standardized way to access and manipulate image
 
 The AWS S3 service is where the original images are stored. Generally speaking, these are large, high-resolution images. The Django project only accesses S3 to discover what images are available and load metadata about those images. It does not link directly to the images themselves on S3. Instead, it links to images through the IIIF image server. The [loris](https://github.com/loris-imageserver/loris) image server is [configured](https://github.com/loris-imageserver/loris/blob/development/doc/resolver.md) to use the ```SimpleHTTPResolver``` which fetches and caches images stored on the S3 bucket.
 
-## Project Apps
+## Django Project Apps
 
 The Mirador LTI tool is composed of two "apps":
 
