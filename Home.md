@@ -11,7 +11,7 @@ This tool **does not** provide a way for instructors to manage their images (i.e
 
 The four main parts of this project are:
 
-1. Django Server (LTI launcher, mirador viewer, and metadata service)
+1. Django Project Server (LTI launcher, mirador viewer, and metadata service)
 2. Postgres Database (metadata store)
 3. IIIF Image Server (image manipulation)
 4. AWS S3 Bucket (image store)
