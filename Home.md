@@ -43,7 +43,7 @@ In an LTI context such as a course in Canvas, an instance of this tool is unique
 
 ### Schema
 
-**mirador/models.py**:
+See *mirador/models.py*:
 
 - **LTIResource**: represents an instance of the tool
 - **ImageCollection**: a collection of images
